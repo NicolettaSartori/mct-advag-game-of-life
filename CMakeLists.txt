@@ -18,5 +18,9 @@ FetchContent_Declare(SFML
 )
 FetchContent_MakeAvailable(SFML)
 
-add_executable(ConwaysGameOfLife main.cpp)
+add_executable(ConwaysGameOfLife main.cpp src/StateIO.cpp
+        src/GolSimulator.cpp
+        src/GolSimulator.h
+        src/GridState.h)
+target_include_directories(ConwaysGameOfLife PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(ConwaysGameOfLife PRIVATE SFML::Graphics)

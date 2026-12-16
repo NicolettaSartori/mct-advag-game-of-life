@@ -1,0 +1,13 @@
+//
+// Created by silve on 16/12/2026.
+//
+
+#ifndef CONWAYSGAMEOFLIFE_GOLSIMULATOR_H
+#define CONWAYSGAMEOFLIFE_GOLSIMULATOR_H
+
+
+class GolSimulator {
+};
+
+
+#endif //CONWAYSGAMEOFLIFE_GOLSIMULATOR_H
