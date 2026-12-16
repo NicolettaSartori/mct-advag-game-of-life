@@ -1,7 +1,14 @@
-cmake_minimum_required(VERSION 4.4)
-project(ConwaysGameOfLife)
+cmake_minimum_required(VERSION 3.28)
+project(ConwaysGameOfLife LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(FetchContent)
+set(BUILD_SHARED_LIBS OFF)
+set(SFML_BUILD_AUDIO OFF CACHE BOOL "" FORCE)
+set(SFML_BUILD_NETWORK OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(SFML
     GIT_REPOSITORY https://github.com/SFML/SFML.git
     GIT_TAG 3.1.0
@@ -10,8 +17,6 @@ FetchContent_Declare(SFML
     SYSTEM
 )
 FetchContent_MakeAvailable(SFML)
-
-set(CMAKE_CXX_STANDARD 26)
 
 add_executable(ConwaysGameOfLife main.cpp)
 target_link_libraries(ConwaysGameOfLife PRIVATE SFML::Graphics)

@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/ConwaysGameOfLife.iml" filepath="$PROJECT_DIR$/.idea/ConwaysGameOfLife.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/mct-advag-game-of-life.iml" filepath="$PROJECT_DIR$/.idea/mct-advag-game-of-life.iml" />
     </modules>
   </component>
 </project>

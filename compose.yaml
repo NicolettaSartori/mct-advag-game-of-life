@@ -1,0 +1,38 @@
+# Fenster werden ueber WSLg angezeigt (Docker Desktop mit WSL2-Backend, Windows 11).
+
+services:
+  # Interaktive Entwicklungsumgebung: docker compose run --rm dev
+  dev:
+    build:
+      context: .
+      target: dev
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=:0
+      - WAYLAND_DISPLAY=wayland-0
+      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
+      - LIBGL_ALWAYS_SOFTWARE=1
+    volumes:
+      - .:/app
+      - build-cache:/app/build-docker
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - /run/desktop/mnt/host/wslg:/mnt/wslg
+
+  # Release-Image ausführen: docker compose run --rm app
+  app:
+    build:
+      context: .
+      target: runtime
+    environment:
+      - DISPLAY=:0
+      - WAYLAND_DISPLAY=wayland-0
+      - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
+      - LIBGL_ALWAYS_SOFTWARE=1
+    volumes:
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - /run/desktop/mnt/host/wslg:/mnt/wslg
+
+volumes:
+  build-cache:
