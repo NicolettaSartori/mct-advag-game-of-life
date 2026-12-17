@@ -21,9 +21,10 @@ CMD ["bash"]
 # ---- Build: SFML 3.1.0 wird per FetchContent geladen und statisch gelinkt ----
 FROM base AS build
 COPY CMakeLists.txt main.cpp ./
-# Weitere Quelldateien hier ergänzen bzw. auf "COPY . ." umstellen
+COPY src ./src
+COPY benchmarks ./benchmarks
 RUN cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-    && cmake --build build
+    && cmake --build build --target ConwaysGameOfLife
 
 # ---- Runtime: schlankes Image mit Laufzeit-Libs ----
 FROM ubuntu:24.04 AS runtime
