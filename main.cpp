@@ -7,6 +7,7 @@
 
 #include "CliArgs.hpp"
 #include "GolSimulator.h"
+#include "GolVisualizer.hpp"
 #include "StateIO.hpp"
 
 namespace {
@@ -43,24 +44,8 @@ int run_visual(const CliConfig& cfg) {
     GridState state = StateIO::load_state(cfg.input);
     GolSimulator gol(std::move(state));
 
-    sf::RenderWindow window(sf::VideoMode({800, 600}), "Conway's Game of Life");
-    window.setFramerateLimit(cfg.fps);
-
-    while (window.isOpen()) {
-        while (const std::optional event = window.pollEvent()) {
-            if (event->is<sf::Event::Closed>()) {
-                window.close();
-            } else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape ||
-                    keyPressed->scancode == sf::Keyboard::Scancode::Q) {
-                    window.close();
-                }
-            }
-        }
-
-        window.clear(sf::Color::Black);
-        window.display();
-    }
+    GolVisualizer visualizer(gol, cfg.wrap, cfg.fps);
+    visualizer.run();
 
     return 0;
 }

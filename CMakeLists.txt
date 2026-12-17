@@ -23,6 +23,8 @@ add_executable(ConwaysGameOfLife main.cpp src/StateIO.cpp
         src/GolSimulator.h
         src/GridState.h
         src/CliArgs.cpp
-        src/CliArgs.hpp)
+        src/CliArgs.hpp
+        src/GolVisualizer.cpp
+        src/GolVisualizer.hpp)
 target_include_directories(ConwaysGameOfLife PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(ConwaysGameOfLife PRIVATE SFML::Graphics)

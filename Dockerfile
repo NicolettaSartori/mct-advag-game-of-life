@@ -21,7 +21,7 @@ CMD ["bash"]
 # ---- Build: SFML 3.1.0 wird per FetchContent geladen und statisch gelinkt ----
 FROM base AS build
 COPY CMakeLists.txt main.cpp ./
-# Weitere Quelldateien hier ergänzen bzw. auf "COPY . ." umstellen
+COPY src ./src
 RUN cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build
 
