@@ -28,6 +28,13 @@ class GolSimulator {
         GridState& getActive();
         GridState& getNext();
 
+        void nextStateSWARNoWrap();
+
+        void test();
+
+        void nextStateO1();
+
+        void processRowO1(const GridState &active, GridState &next, int lastLine, int currLine, int nextLine);
 };
 
 
