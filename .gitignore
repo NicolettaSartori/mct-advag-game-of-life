@@ -149,4 +149,6 @@ fabric.properties
 .idea/**/azureSettings.xml
 
 # End of https://www.toptal.com/developers/gitignore/api/clion,c++
+
 /Assignment 3.1 - Conways Game of Life.pdf
+Results/*

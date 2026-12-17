@@ -7,6 +7,7 @@
 
 
 #include <vector>
+#include <cstdint>
 
 /// Row-major grid state loaded from or saved to a binary state file.
 struct GridState {

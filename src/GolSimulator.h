@@ -4,9 +4,30 @@
 
 #ifndef CONWAYSGAMEOFLIFE_GOLSIMULATOR_H
 #define CONWAYSGAMEOFLIFE_GOLSIMULATOR_H
-
+#include "GridState.h"
 
 class GolSimulator {
+    private:
+        GridState grid1;
+        GridState grid2;
+        bool active1;
+
+        void switchActive();
+        void processRow(const GridState &active, GridState &next, int lastLine, int currLine, int nextLine);
+        void setState(const GridState &active, GridState &next, uint8_t sum, int i);
+
+    public:
+        GolSimulator(GridState grid);
+        // ~GolSimulator();
+
+        void nextStateBasicNoWrap();
+
+        void nextStateBasic();
+
+
+        GridState& getActive();
+        GridState& getNext();
+
 };
 
 
